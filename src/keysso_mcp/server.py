@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from typing import Any
+import os
+from typing import Any, cast
 
 from fastmcp import FastMCP
 
-from .api import Api
-from .settings import Settings
-from .tools import Organic
+from keysso_mcp.api import Api
+from keysso_mcp.settings import Settings
+from keysso_mcp.tools import Organic
 
 
 def create_server(organic: Organic | None = None) -> FastMCP:
@@ -676,3 +677,6 @@ def create_server(organic: Organic | None = None) -> FastMCP:
 def main() -> None:
     """Run the MCP server with stdio transport."""
     create_server().run(transport="stdio")
+
+
+mcp = create_server() if os.getenv("KEYSSO_API_KEY") else create_server(cast(Organic, object()))
