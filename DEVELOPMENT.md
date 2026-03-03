@@ -56,6 +56,26 @@ KEYSSO_RUN_LIVE_TESTS=1 uv run --group dev pytest
 
 Live-тесты используют только реальные сетевые вызовы и не используют fake HTTP-сервер.
 
+## Ruff: Формат, Проверка, Импорты
+
+Форматирование кода:
+
+```bash
+uv run --group dev ruff format .
+```
+
+Проверка с автофиксом (включая сортировку импортов):
+
+```bash
+uv run --group dev ruff check . --fix
+```
+
+Проверка без изменений файлов:
+
+```bash
+uv run --group dev ruff check .
+```
+
 ## Тесты Групповых Отчетов И `KEYSSO_TEST_GROUP_RID`
 
 `KEYSSO_TEST_GROUP_RID` — это идентификатор группового отчета (`rid`) для:

@@ -113,6 +113,7 @@ CASES = [
     ),
 ]
 
+
 def resolve(case: Case, domain: str, rid: str) -> tuple[str, dict[str, Any], dict[str, str]]:
     """Resolve placeholders for one case."""
     query: dict[str, Any] = {}
@@ -158,7 +159,11 @@ def test_each_tool_builds_path_query_and_returns_json(case: Case, live_key: str,
         payload = getattr(Organic(Api(settings, client), settings), case.method)(**query)
     result = bucket[0]
     sent = map_query(result)
-    ok = result.path == target and all(sent.get(name) == value for name, value in check.items()) and isinstance(payload, dict)
+    ok = (
+        result.path == target
+        and all(sent.get(name) == value for name, value in check.items())
+        and isinstance(payload, dict)
+    )
     assert ok, "Tool did not send expected request or did not parse JSON response"
 
 

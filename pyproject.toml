@@ -23,6 +23,7 @@ packages = ["src/keysso_mcp"]
 [dependency-groups]
 dev = [
   "pytest>=9.0.2",
+  "ruff>=0.15.1",
 ]
 
 [tool.pytest.ini_options]
@@ -32,3 +33,20 @@ log_cli = false
 markers = [
   "live: runs against real Keys.so API",
 ]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = [
+  "E",
+  "F",
+  "I",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["keysso_mcp"]

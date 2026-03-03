@@ -49,18 +49,12 @@ class Api:
             detail = f"Request failed for path={path} query={clean}: {err}"
             raise ApiError(detail, path=path, query=clean, status=None) from err
         if response.status_code >= 400:
-            detail = (
-                f"API returned status={response.status_code} for path={path} "
-                f"query={clean} body={response.text}"
-            )
+            detail = f"API returned status={response.status_code} for path={path} query={clean} body={response.text}"
             raise ApiError(detail, path=path, query=clean, status=response.status_code)
         try:
             payload = response.json()
         except ValueError as err:
-            detail = (
-                f"API returned non-JSON payload for path={path} query={clean} "
-                f"body={response.text}"
-            )
+            detail = f"API returned non-JSON payload for path={path} query={clean} body={response.text}"
             raise ApiError(detail, path=path, query=clean, status=response.status_code) from err
         if isinstance(payload, dict):
             return payload
