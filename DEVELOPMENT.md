@@ -11,7 +11,7 @@
 - `uv`
 - API-ключ Keys.so
 
-## Локальная Настройка
+## Локальная настройка
 
 ```bash
 cd keysso-mcp
@@ -30,7 +30,7 @@ KEYSSO_API_KEY=your_api_key
 uv sync
 ```
 
-## Запуск Сервера
+## Запуск сервера
 
 ```bash
 uv run keysso-mcp
@@ -56,7 +56,7 @@ KEYSSO_RUN_LIVE_TESTS=1 uv run --group dev pytest
 
 Live-тесты используют только реальные сетевые вызовы и не используют fake HTTP-сервер.
 
-## Ruff: Формат, Проверка, Импорты
+## Ruff: формат, проверка, импорты
 
 Форматирование кода:
 
@@ -76,7 +76,7 @@ uv run --group dev ruff check . --fix
 uv run --group dev ruff check .
 ```
 
-## Тесты Групповых Отчетов И `KEYSSO_TEST_GROUP_RID`
+## Тесты групповых отчетов и `KEYSSO_TEST_GROUP_RID`
 
 `KEYSSO_TEST_GROUP_RID` — это идентификатор группового отчета (`rid`) для:
 
@@ -110,7 +110,7 @@ curl -sS 'https://api.keys.so/report/group' \
 export KEYSSO_TEST_GROUP_RID=your_rid
 ```
 
-## Переменные Окружения
+## Переменные окружения
 
 Обязательная переменная для работы сервера:
 
