@@ -5,6 +5,34 @@
 `keysso-mcp` — это FastMCP-сервер для Keys.so API.
 Текущий этап покрывает organic- и context-отчеты и будет расширяться на другие разделы API.
 
+## TODO По Покрытию `openapi.json`
+
+На текущем этапе покрыт report-срез для `simple/group organic` и `simple/group context`.
+Следующий разумный порядок расширения:
+
+1. Добить оставшиеся `report/*` endpoint-ы
+2. Добавить stateful-разделы с асинхронным жизненным циклом
+3. После этого закрыть вспомогательные `tools/*` и сервисные разделы
+
+Текущий backlog по разделам:
+
+- `Групповые отчеты`: 4 endpoint-а
+- `Дашборд`: 2 endpoint-а
+- `Органическая выдача`: 1 endpoint (`/report/simple/ai-answers/state`)
+- `Реклама`: 5 endpoint-ов
+- `Ссылки`: 10 endpoint-ов
+- `Сайты`: 5 report endpoint-ов и 14 `tools/*` endpoint-ов
+- `Запросы`: 2 report endpoint-а и 14 `tools/*` endpoint-ов
+- `Трекер ИИ`: 12 endpoint-ов
+- `Мониторинг позиций`: 11 endpoint-ов
+- `Онлайн парсер Wordstat`: 9 endpoint-ов
+- `Онлайн парсер выдачи`: 7 endpoint-ов
+- `Кластеризатор`: 7 endpoint-ов
+- `Мои проекты`: 5 endpoint-ов
+- `Дзен`: 4 endpoint-а
+- `Анализ robots.txt`: 2 endpoint-а
+- `Лимиты`: 1 endpoint
+
 ## Требования
 
 - Python 3.12+
