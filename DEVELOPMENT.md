@@ -3,7 +3,7 @@
 ## Назначение
 
 `keysso-mcp` — это FastMCP-сервер для Keys.so API.
-Текущий этап покрывает organic-отчеты и будет расширяться на другие разделы API.
+Текущий этап покрывает organic- и context-отчеты и будет расширяться на другие разделы API.
 
 ## Требования
 
@@ -83,6 +83,11 @@ uv run --group dev ruff check .
 - `/report/group/organic/keywords/<rid>`
 - `/report/group/organic/concurents/<rid>`
 - `/report/group/organic/sitepages/<rid>`
+- `/report/group/context/keywords/<rid>`
+- `/report/group/context/concurents/<rid>`
+- `/report/group/context/ads/<rid>`
+- `/report/group/context/ads/links/<rid>`
+- `/report/group/context/ads/facts/<rid>`
 
 Без этого значения success-проверки групповых endpoint-ов будут пропущены.
 
